@@ -1,0 +1,137 @@
+/* The Draw mode: tool rail and artboard in the workspace, properties and layers in the inspector. Tokens only
+   (see docs/DESIGN-SYSTEM.md). Below 60rem the rail lies down into a strip and the inspector stacks under the canvas. */
+.draw { flex: 1 1 auto; display: flex; min-width: 0; min-height: 0; }
+
+/* the tool rail: sized to its tools, grouped by hairlines */
+.draw-rail { flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--space-2) 6px; border-right: 1px solid var(--color-line); background: var(--color-panel); }
+.draw-rail-item { display: flex; }
+.draw-rail-item[data-gap] { margin-bottom: var(--space-1); padding-bottom: var(--space-1); border-bottom: 1px solid var(--color-line); }
+.draw-tool { width: 32px; height: 32px; }
+
+/* the artboard on its pasteboard */
+.draw-stage { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden; background: var(--color-hover); }
+.draw-canvas { position: absolute; inset: 0; }
+.draw-svg { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.draw-canvas[data-tool="select"] .draw-svg, .draw-canvas[data-tool="node"] .draw-svg { cursor: default; }
+.draw-canvas[data-tool="hand"] .draw-svg, .draw-canvas[data-space] .draw-svg { cursor: grab; }
+.draw-canvas[data-tool="text"] .draw-svg { cursor: text; }
+.draw-artboard { fill: Canvas; }
+.draw-artboard-edge { fill: none; stroke: var(--color-line-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.draw-grid path { fill: none; stroke: color-mix(in oklab, CanvasText 22%, transparent); }
+.draw-hits { opacity: 1; }
+.ov-frame { fill: none; stroke: var(--color-accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ov-sub { fill: none; stroke: var(--color-accent); stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.ov-handle { color-scheme: light; fill: Canvas; stroke: var(--color-accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ov-picked { fill: var(--color-accent); }
+.ov-hit { fill: transparent; stroke: none; }
+/* control points are round, so they are never mistaken for the square nodes; the stem is a thin line */
+.ov-ctrl { fill: var(--color-field); stroke: var(--color-accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ov-ctrl-line { stroke: var(--color-accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ov-draft { stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ov-dash { stroke-dasharray: 5 4; stroke-width: 1.5; }
+.ov-marquee { fill: var(--color-accent-soft); stroke: var(--color-accent); stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.draw-hint { position: absolute; left: var(--space-4); right: var(--space-4); bottom: var(--space-4); margin: 0; color: var(--color-muted); font-size: var(--fs-label); text-align: center; pointer-events: none; }
+
+/* what an opened file brought along (and what was removed from it) */
+.draw-notice { position: absolute; z-index: 2; top: var(--space-2); left: var(--space-2); right: var(--space-2); max-width: 34rem; margin-inline: auto; display: flex; align-items: flex-start; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); border: 1px solid var(--color-line-strong); border-radius: var(--radius-panel); background: var(--color-field); box-shadow: var(--shadow-float); font-size: var(--fs-label); line-height: 1.45; }
+.draw-notice > svg { flex: none; margin-top: 5px; color: var(--color-success); }
+.draw-notice > div { flex: 1; display: grid; gap: var(--space-1); min-width: 0; padding-block: 4px; }
+.draw-notice ul { margin: 0; padding-left: 1.1em; }
+.draw-notice[data-tone="warn"] { background: var(--color-warn-soft); }
+.draw-notice[data-tone="warn"] > svg { color: var(--color-warn); }
+.draw-notice[data-tone="error"] { background: var(--color-danger-soft); }
+.draw-notice[data-tone="error"] > svg { color: var(--color-danger); }
+
+/* top bar pieces */
+.draw-sep { flex: none; width: 1px; height: 16px; margin-inline: var(--space-1); background: var(--color-line-strong); }
+.draw-zoomval { flex: none; min-width: 48px; height: var(--control-h); padding: 0 var(--space-1); border: 0; border-radius: var(--radius-control); background: transparent; color: var(--color-ink); font-size: var(--fs-label); font-weight: 500; cursor: pointer; transition: background-color var(--dur) var(--ease); }
+.draw-zoomval:hover { background: var(--color-hover); }
+.draw-menu { display: grid; gap: 2px; }
+.draw-help { display: grid; gap: var(--space-2); }
+.draw-help-title { margin: var(--space-2) 0 0; font-size: var(--fs-label); font-weight: 600; }
+.draw-help dl { display: grid; gap: var(--space-1); margin: var(--space-1) 0 0; }
+.draw-help dl > div { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font-size: var(--fs-label); }
+.draw-help dd { margin: 0; color: var(--color-muted); text-align: right; }
+.draw-help dt { flex: none; order: 2; }
+
+/* inspector */
+.draw-iconrow { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 2px; }
+.draw-iconrow .icon-btn { width: 100%; border: 1px solid var(--color-line); background: var(--color-field); }
+.draw-iconrow .icon-btn:hover:not(:disabled) { background: var(--color-hover); }
+.draw-iconrow .icon-btn:disabled { background: transparent; }
+.draw-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.draw-num { display: grid; gap: 2px; min-width: 0; }
+.draw-num-label { color: var(--color-muted); font-size: var(--fs-caption); }
+.draw-num-box { position: relative; display: block; }
+.draw-num-box:has(.draw-num-suffix) .draw-num-input { padding-right: 24px; }
+.draw-num-suffix { position: absolute; right: var(--space-2); top: 50%; translate: 0 -50%; color: var(--color-muted); pointer-events: none; }
+
+/* colour */
+.draw-color { display: grid; gap: var(--space-2); }
+.draw-color-row { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.draw-color-label { flex: none; min-width: 3.5em; color: var(--color-muted); font-size: var(--fs-label); }
+.draw-hex { flex: 1; font-family: var(--font-mono); font-size: var(--fs-label); }
+.draw-swatch-btn { position: relative; flex: none; width: var(--control-h); height: var(--control-h); padding: 0; border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); background: var(--color-field); cursor: pointer; }
+.draw-swatch-btn[data-none]::after, .draw-swatch-btn[data-mixed]::after { content: ""; position: absolute; left: 4px; right: 4px; top: 50%; height: 2px; background: var(--color-danger); transform: rotate(-45deg); }
+.draw-swatch-btn[data-mixed]::after { left: 8px; right: 8px; background: var(--color-muted); transform: none; }
+.draw-color-panel { display: grid; gap: var(--space-2); padding: var(--space-2); border: 1px solid var(--color-line); border-radius: var(--radius-control); background: var(--color-field); }
+.draw-picker { display: grid; gap: var(--space-2); }
+.draw-sv { position: relative; aspect-ratio: 3 / 2; border-radius: 4px; overflow: hidden; touch-action: none; cursor: crosshair; }
+.draw-sv canvas { display: block; width: 100%; height: 100%; }
+.draw-sv-thumb, .draw-hue-thumb { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid var(--color-field); border-radius: var(--radius-round); box-shadow: 0 0 0 1px var(--color-ink), var(--shadow-float); pointer-events: none; }
+.draw-hue { position: relative; height: 16px; touch-action: none; cursor: ew-resize; }
+.draw-hue canvas { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 4px; }
+.draw-hue-thumb { top: 50%; }
+.draw-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(24px, 1fr)); gap: var(--space-1); }
+.draw-swatch { height: 24px; padding: 0; border: 1px solid var(--color-line-strong); border-radius: 4px; cursor: pointer; }
+.draw-swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--color-field), 0 0 0 4px var(--color-accent); }
+
+/* layers: flat rows, the selected one in the accent tint */
+.draw-empty-note { margin: 0; padding: var(--space-4); color: var(--color-muted); font-size: var(--fs-label); }
+.draw-layers { display: grid; gap: 1px; margin: 0; padding: var(--space-2); list-style: none; }
+.draw-layer { display: grid; grid-template-columns: 24px 20px minmax(0, 1fr) var(--control-h) var(--control-h); align-items: center; min-height: var(--control-h); border-radius: var(--radius-control); transition: background-color var(--dur) var(--ease); }
+.draw-layer:hover { background: var(--color-hover); }
+.draw-layer[data-selected] { background: var(--color-accent-soft); }
+.draw-layer[data-dim] .draw-layer-main { opacity: 0.55; }
+.draw-layer[data-dragging] { opacity: 0.5; }
+.draw-layer[data-drop="after"] { box-shadow: inset 0 2px 0 var(--color-accent); }
+.draw-layer[data-drop="before"] { box-shadow: inset 0 -2px 0 var(--color-accent); }
+.draw-layer[data-drop="into"] { box-shadow: inset 0 0 0 2px var(--color-accent); }
+.draw-grip, .draw-chev { display: grid; place-items: center; height: var(--control-h); padding: 0; border: 0; background: transparent; color: var(--color-muted); cursor: grab; touch-action: none; }
+.draw-chev { cursor: pointer; touch-action: auto; }
+.draw-chev[data-collapsed] svg { transform: rotate(-90deg); }
+.draw-layer-main { display: flex; align-items: center; gap: var(--space-2); min-width: 0; height: var(--control-h); padding: 0 var(--space-1); border: 0; background: transparent; color: var(--color-ink); font-size: var(--fs-label); text-align: left; cursor: pointer; }
+.draw-layer-main svg { flex: none; color: var(--color-muted); }
+.draw-layer-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.draw-layer-input { height: 24px; padding-inline: var(--space-1); }
+.draw .draw-mini[aria-pressed="false"] { color: var(--color-muted); }
+
+@media (pointer: coarse) {
+  .draw-tool { width: 44px; height: 44px; }
+  .draw-swatches { grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); }
+  .draw-swatch { height: 44px; }
+  .draw-layer { grid-template-columns: 32px 32px minmax(0, 1fr) 44px 44px; }
+  .draw-sv-thumb, .draw-hue-thumb { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
+  .draw-hue { height: 28px; }
+}
+
+/* below 60rem: the rail is a strip above the artboard, fading where it scrolls on; the inspector stacks underneath */
+@media (max-width: 59.99rem) {
+  .draw { flex-direction: column; }
+  .draw-rail { flex-direction: row; align-items: center; justify-content: flex-start; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: var(--space-1) var(--space-2); border-right: 0; border-bottom: 1px solid var(--color-line); --fade: 32px; }
+  .draw-rail::-webkit-scrollbar { display: none; }
+  .draw-rail-item[data-gap] { margin: 0 var(--space-1) 0 0; padding: 0 var(--space-1) 0 0; border-bottom: 0; border-right: 1px solid var(--color-line); }
+  .draw-rail[data-fade="end"] { mask-image: linear-gradient(to right, var(--color-ink) calc(100% - var(--fade)), transparent); }
+  .draw-rail[data-fade="start"] { mask-image: linear-gradient(to left, var(--color-ink) calc(100% - var(--fade)), transparent); }
+  .draw-rail[data-fade="both"] { mask-image: linear-gradient(to right, transparent, var(--color-ink) var(--fade), var(--color-ink) calc(100% - var(--fade)), transparent); }
+  .draw-stage { min-height: 22rem; }
+}
+.draw-color-row .icon-btn[aria-pressed="true"] { background: var(--color-hover); color: var(--color-ink); }
+/* phones: the top bar row keeps what has no gesture (undo, redo, fit, open, menu); zoom and grid are pinch and the inspector */
+@media (max-width: 59.99rem) {
+  .draw-opt { display: none; }
+}
+.draw-help-back svg { transform: rotate(90deg); }
+
+/* a stacked inspector row has the whole width: its label ("Preview background" in German) must not wrap at 45% */
+.draw-inspector .insp-row[data-stack] > .label { max-width: none; }

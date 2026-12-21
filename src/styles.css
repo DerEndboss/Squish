@@ -1,0 +1,143 @@
+/* Squish Workbench: the shared UI kit (controls, dialog, toast, tooltip). The app frame lives in app/frame.css, the
+   inspector primitives and the empty state in ui/panel.css. Colours, fonts and sizes come from tokens.css only. */
+@import url("./tokens.css");
+@import url("./base.css");
+@import url("./app/frame.css");
+@import url("./app/overlays.css");
+@import url("./ui/panel.css");
+
+/* ---------- buttons: 28px, 6px radius, 13px 500, no shadows, no pills ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--control-h); padding: 0 var(--space-3); border: 1px solid transparent; border-radius: var(--radius-control); font-size: var(--fs-label); font-weight: 500; line-height: 1.15; white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease), opacity var(--dur) var(--ease); }
+.btn-sm { min-height: 24px; padding: 0 var(--space-2); }
+.btn-lg { min-height: 36px; padding: 0 var(--space-4); font-size: var(--fs-body); }
+.btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.btn-primary:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.btn-primary:active:not(:disabled):not([aria-disabled="true"]) { background: var(--color-accent-hover); }
+.btn-secondary { background: var(--color-field); border-color: var(--color-control-line); color: var(--color-ink); }
+.btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--color-hover); }
+.btn-secondary:active:not(:disabled):not([aria-disabled="true"]) { background: var(--color-press); }
+.btn-ghost { background: transparent; color: var(--color-ink); }
+.btn-ghost:hover:not(:disabled):not([aria-disabled="true"]) { background: var(--color-hover); }
+.btn-ghost:active:not(:disabled):not([aria-disabled="true"]) { background: var(--color-press); }
+.btn[aria-pressed="true"]:not(.btn-primary) { background: var(--color-accent-soft); border-color: transparent; color: var(--color-ink); }
+/* a disabled or busy button keeps its shape and loses contrast; it is never just a lower opacity */
+.btn:disabled, .btn[aria-disabled="true"], .btn[aria-busy="true"] { background: var(--color-hover); border-color: transparent; color: var(--color-muted); cursor: not-allowed; }
+.btn-icon { padding: 0; width: var(--control-h); }
+
+/* icon button: 28px square, hover fill, always carries an aria-label */
+.icon-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--control-h); height: var(--control-h); padding: 0; border: 0; border-radius: var(--radius-control); background: transparent; color: var(--color-ink); cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.icon-btn:hover:not(:disabled) { background: var(--color-hover); }
+.icon-btn:active:not(:disabled) { background: var(--color-press); }
+.icon-btn[aria-pressed="true"], .icon-btn[data-on] { background: var(--color-accent-soft); color: var(--color-accent); }
+.icon-btn:disabled { color: var(--color-muted); cursor: not-allowed; background: transparent; }
+
+/* ---------- segmented control: a bordered track with 2px inset, the chosen segment raised on the field colour ---------- */
+.seg { display: inline-flex; flex-wrap: wrap; gap: 0; padding: 2px; border: 1px solid var(--color-control-line); border-radius: var(--radius-control); background: var(--color-hover); }
+.seg--fill { display: flex; }
+.seg--fill .seg-item { flex: 1 1 0; }
+.seg-item { position: relative; display: flex; }
+.seg-item input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg-item span { display: inline-flex; flex: 1; align-items: center; justify-content: center; min-height: calc(var(--control-h) - 6px); padding: 0 var(--space-3); border: 1px solid transparent; border-radius: 4px; color: var(--color-muted); font-size: var(--fs-label); font-weight: 500; line-height: 1; white-space: nowrap; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.seg-item:hover span { color: var(--color-ink); }
+.seg-item input:checked + span { background: var(--color-field); border-color: var(--color-control-line); color: var(--color-ink); }
+.seg-item input:focus-visible + span { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.seg-item input:disabled { cursor: not-allowed; }
+.seg-item input:disabled + span { opacity: 0.55; }
+
+/* ---------- slider: 4px track, accent fill, 16px thumb, the value right-aligned on the label row ---------- */
+.slider { display: grid; gap: var(--space-1); min-width: 0; }
+.slider-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); font-size: var(--fs-label); }
+.slider-head label { color: var(--color-muted); }
+.slider-head output { color: var(--color-ink); font-weight: 500; font-variant-numeric: tabular-nums; text-align: right; }
+.slider input[type="range"] { --slider-track: linear-gradient(90deg, var(--color-control-line) var(--from), var(--color-accent) var(--from) var(--to), var(--color-control-line) var(--to)); -webkit-appearance: none; appearance: none; width: 100%; height: 20px; margin: 0; background: transparent; cursor: pointer; }
+.slider input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: var(--radius-round); background: var(--slider-track); }
+.slider input[type="range"]::-moz-range-track { height: 4px; border-radius: var(--radius-round); background: var(--slider-track); }
+.slider input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border: 1px solid var(--color-control-line); border-radius: var(--radius-round); background: var(--color-field); box-shadow: var(--shadow-float); }
+.slider input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: 16px; height: 16px; border: 1px solid var(--color-control-line); border-radius: var(--radius-round); background: var(--color-field); box-shadow: var(--shadow-float); }
+.slider input[type="range"]:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; border-radius: var(--radius-control); }
+.slider input[type="range"]:disabled { cursor: not-allowed; }
+.slider input[type="range"]:disabled::-webkit-slider-thumb { background: var(--color-hover); box-shadow: none; }
+.slider input[type="range"]:disabled::-moz-range-thumb { background: var(--color-hover); box-shadow: none; }
+.slider:has(input:disabled) .slider-head { color: var(--color-muted); }
+
+/* ---------- switch: 32 by 18, accent when on, label left and switch right ---------- */
+.switch { position: relative; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); width: 100%; min-height: var(--control-h); cursor: pointer; font-size: var(--fs-label); }
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch-track { position: relative; order: 2; flex: none; width: 32px; height: 18px; border-radius: var(--radius-round); background: var(--color-control-line); transition: background-color var(--dur) var(--ease); }
+.switch-track::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: var(--radius-round); background: var(--color-field); transition: translate var(--dur) var(--ease); }
+.switch input:checked + .switch-track { background: var(--color-accent); }
+.switch input:checked + .switch-track::after { translate: 14px 0; background: var(--color-accent-ink); }
+.switch input:focus-visible + .switch-track { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.switch input:disabled + .switch-track { opacity: 0.55; }
+.switch:has(input:disabled) { cursor: not-allowed; color: var(--color-muted); }
+.switch-text { order: 1; min-width: 0; }
+.switch-text small { display: block; color: var(--color-muted); font-size: var(--fs-caption); }
+
+/* ---------- fields: stacked label, 28px inputs and selects ---------- */
+.field { display: grid; gap: var(--space-1); align-content: start; min-width: 0; }
+.field-label { font-size: var(--fs-label); color: var(--color-muted); }
+.field-hint { font-size: var(--fs-caption); color: var(--color-muted); }
+.input { width: 100%; min-width: 0; height: var(--control-h); padding: 0 var(--space-2); border: 1px solid var(--color-control-line); border-radius: var(--radius-control); background: var(--color-field); color: var(--color-ink); font-size: var(--fs-label); transition: border-color var(--dur) var(--ease); }
+.input:hover:not(:disabled) { border-color: var(--color-muted); }
+.input:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.input:disabled { background: var(--color-hover); color: var(--color-muted); cursor: not-allowed; }
+textarea.input { height: auto; min-height: 64px; padding: var(--space-2); }
+
+/* ---------- dialogs: 8px radius, floating shadow, scrim ---------- */
+.dialog { padding: 0; border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-panel); color: var(--color-ink); box-shadow: var(--shadow-pop); }
+.dialog::backdrop { background: var(--color-scrim); }
+.dialog:not([open]) { display: none; }
+dialog.compare { background: var(--color-panel); color: var(--color-ink); box-shadow: var(--shadow-pop); }
+dialog.compare::backdrop { background: var(--color-scrim); }
+
+/* ---------- toast: bottom centre above the status bar ---------- */
+.toast { position: fixed; z-index: var(--z-toast); left: var(--space-4); right: var(--space-4); bottom: calc(var(--statusbar-h) + var(--space-4)); margin-inline: auto; width: fit-content; max-width: min(32rem, calc(100dvw - 2 * var(--space-4))); display: flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4); border-radius: var(--radius-panel); background: var(--color-tip); color: var(--color-tip-ink); box-shadow: var(--shadow-float); font-size: var(--fs-label); }
+.toast .btn-ghost { color: var(--color-tip-ink); }
+.toast .btn-ghost:hover:not(:disabled) { background: color-mix(in srgb, var(--color-tip-ink) 14%, transparent); }
+.toast .icon-btn { color: var(--color-tip-ink); }
+.toast .icon-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--color-tip-ink) 14%, transparent); }
+.toast :focus-visible { outline-color: var(--color-tip-ink); }
+@media (max-width: 59.99rem) { .toast { bottom: calc(var(--bottombar-h) + var(--space-3)); } }
+
+/* ---------- tooltips: one shared bubble (ui/TooltipHost.jsx) for anything with data-tip; the shortcut from data-key follows in muted type ---------- */
+.tooltip { position: fixed; inset: auto; margin: 0; max-width: 20rem; padding: var(--space-1) var(--space-2); border: 0; border-radius: var(--radius-control); background: var(--color-tip); color: var(--color-tip-ink); font-size: var(--fs-caption); font-weight: 500; line-height: 1.4; white-space: nowrap; pointer-events: none; overflow: visible; }
+.tooltip-key { margin-left: var(--space-2); color: color-mix(in srgb, var(--color-tip-ink) 62%, transparent); font-weight: 400; }
+@media (pointer: coarse) { .tooltip { display: none; } }
+
+/* ---------- phone widths without a touch screen (a narrow window, a desktop emulator): icon buttons keep a 40px hit area ---------- */
+@media (max-width: 37.5rem) {
+  .icon-btn { width: 40px; height: 40px; }
+  .btn-icon { width: 40px; }
+}
+
+/* ---------- coarse pointers: 44px targets, 16px type in fields (no zoom on focus) ---------- */
+@media (pointer: coarse) {
+  .btn, .btn-sm, .icon-btn, .input { min-height: 44px; }
+  .icon-btn { width: 44px; height: 44px; }
+  .btn-icon { width: 44px; }
+  .input, select.input, textarea.input { height: 44px; font-size: 16px; }
+  textarea.input { height: auto; }
+  .seg-item span { min-height: 38px; }
+  .slider input[type="range"] { height: 44px; }
+  .slider input[type="range"]::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -9px; }
+  .slider input[type="range"]::-moz-range-thumb { width: 22px; height: 22px; }
+  .switch { min-height: 44px; }
+}
+
+/* ---------- forced colours: real borders, Highlight for chosen states ---------- */
+@media (forced-colors: active) {
+  .btn, .icon-btn, .input { border: 1px solid ButtonText; }
+  .btn:disabled, .btn[aria-disabled="true"], .icon-btn:disabled, .input:disabled { color: GrayText; border-color: GrayText; }
+  .btn-primary { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: HighlightText; }
+  .btn[aria-pressed="true"], .icon-btn[aria-pressed="true"], .seg-item input:checked + span, .nav-item[aria-current="page"], .insp-tab[aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: HighlightText; }
+  .seg { border-color: ButtonText; }
+  .switch-track { border: 1px solid ButtonText; background: Canvas; }
+  .switch-track::after { forced-color-adjust: none; background: ButtonText; }
+  .switch input:checked + .switch-track { forced-color-adjust: none; background: Highlight; border-color: HighlightText; }
+  .switch input:checked + .switch-track::after { background: HighlightText; }
+  .slider input[type="range"]::-webkit-slider-runnable-track, .slider input[type="range"]::-moz-range-track { border: 1px solid ButtonText; background: Canvas; }
+  .slider input[type="range"]::-webkit-slider-thumb, .slider input[type="range"]::-moz-range-thumb { forced-color-adjust: none; background: ButtonText; border-color: Canvas; }
+  .dialog, .toast, .topbar, .sidebar, .inspector, .statusbar { border: 1px solid CanvasText; }
+  .tooltip { border: 1px solid CanvasText; }
+  :focus-visible { outline-color: Highlight; }
+}

@@ -1,0 +1,129 @@
+/* Workbench design tokens (see design.md and docs/DESIGN-SYSTEM.md). This is the only file that may hold a literal colour
+   or font family. Light is the default, dark is :root[data-theme="dark"]. Contrast of every text pair is at least 4.5:1
+   (computed, not eyeballed; the muted, success, danger and warn values are darker than the Seatsketch originals for that reason). */
+:root {
+  color-scheme: light;
+
+  /* surfaces and ink */
+  --color-app: #f5f2ed;
+  --color-panel: #f5f2ed;
+  --color-canvas: #faf8f4;
+  --color-field: #fffdf9;
+  --color-hover: #ece7df;
+  --color-press: #e3ddd3;
+  --color-line: #e6e0d7;
+  --color-line-strong: #d6cec2;
+  --color-control-line: #8f8678; /* edges of inputs, secondary buttons and switch tracks: 3:1 on field, panel and canvas (WCAG 1.4.11) */
+  --color-ink: #26221e;
+  --color-muted: #665e55;
+  --color-faint: #aaa196;
+
+  /* accent: Squish red, the primary action, the current selection, focus, slider fill and the switch on state */
+  --color-accent: #c8283a;
+  --color-accent-hover: #b02132;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: #f7e3e5;
+
+  /* states */
+  --color-danger: #b93a2a;
+  --color-danger-soft: #f8e8e3;
+  --color-success: #3a742f;
+  --color-warn: #9a5214;
+  --color-warn-soft: #f7ecdf;
+
+  /* tooltips and toasts */
+  --color-tip: #2b2723;
+  --color-tip-ink: #f6f2ec;
+  --color-scrim: rgb(20 16 12 / 0.45);
+
+  /* the checkerboard behind transparent images */
+  --color-check-a: #ffffff;
+  --color-check-b: #ddd7cd;
+
+  /* floating things only: panels sit flat */
+  --shadow-float: 0 1px 2px rgb(60 45 30 / 0.05), 0 8px 24px -6px rgb(60 45 30 / 0.14);
+  --shadow-pop: 0 2px 6px rgb(60 45 30 / 0.07), 0 16px 40px -8px rgb(60 45 30 / 0.22);
+
+  /* type: Inter Variable only; the scale is 12, 13, 14 (base), 16 and 20 */
+  --font-sans: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --fs-caption: 0.75rem;
+  --fs-label: 0.8125rem;
+  --fs-body: 0.875rem;
+  --fs-title: 1rem;
+  --fs-lead: 1.25rem;
+
+  /* spacing, a 4px scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* shape: 6px controls, 8px panels and dialogs, round only for switches and slider thumbs */
+  --radius-control: 6px;
+  --radius-panel: 8px;
+  --radius-round: 999px;
+
+  /* frame geometry */
+  --sidebar-w: 216px;
+  --topbar-h: 48px;
+  --statusbar-h: 28px;
+  --inspector-w: 320px;
+  --bottombar-h: calc(56px + env(safe-area-inset-bottom, 0px));
+  --control-h: 28px;
+
+  /* motion: 120ms ease-out on colour, background, border and opacity only */
+  --dur: 120ms;
+  --ease: ease-out;
+
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-app: #171512;
+  --color-panel: #1a1815;
+  --color-canvas: #1e1b18;
+  --color-field: #201d1a;
+  --color-hover: #25221e;
+  --color-press: #2d2925;
+  --color-line: #2d2925;
+  --color-line-strong: #3b3631;
+  --color-control-line: #7a7167;
+  --color-ink: #eee9e2;
+  --color-muted: #a49b90;
+  --color-faint: #70685f;
+
+  --color-accent: #ff7a85;
+  --color-accent-hover: #ff939b;
+  --color-accent-ink: #1a0d0f;
+  --color-accent-soft: rgb(255 122 133 / 0.14);
+
+  --color-danger: #ff8a78;
+  --color-danger-soft: rgb(255 138 120 / 0.14);
+  --color-success: #7fc474;
+  --color-warn: #e8a064;
+  --color-warn-soft: rgb(232 160 100 / 0.14);
+
+  --color-tip: #3b3631;
+  --color-tip-ink: #f6f2ec;
+  --color-scrim: rgb(0 0 0 / 0.6);
+
+  --color-check-a: #2a2622;
+  --color-check-b: #36312c;
+
+  --shadow-float: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -6px rgb(0 0 0 / 0.5);
+  --shadow-pop: 0 2px 6px rgb(0 0 0 / 0.35), 0 16px 40px -8px rgb(0 0 0 / 0.6);
+}
+
+/* below 60rem the sidebar becomes a bottom bar, the top bar stays, controls follow the finger */
+@media (pointer: coarse) {
+  :root { --control-h: 44px; }
+}

@@ -1,0 +1,29 @@
+/* Workbench base: reset, document defaults, typography, focus and reduced motion. Colours and fonts come from tokens.css only. */
+*, *::before, *::after { box-sizing: border-box; }
+html { scrollbar-color: var(--color-line-strong) transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-app); color: var(--color-ink); font-family: var(--font-sans); font-size: var(--fs-body); font-weight: 400; line-height: 1.45; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: var(--color-accent-soft); color: var(--color-ink); }
+::placeholder { color: var(--color-muted); opacity: 1; }
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+a { color: inherit; text-underline-offset: 0.18em; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-sans); font-weight: 600; line-height: 1.25; overflow-wrap: anywhere; text-wrap: balance; }
+h1 { font-size: var(--fs-lead); }
+h2 { font-size: var(--fs-title); }
+h3, h4 { font-size: var(--fs-label); }
+p { margin: 0; text-wrap: pretty; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--color-muted); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--color-line-strong); border-radius: var(--radius-round); border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-track { background: transparent; }
+/* Chinese and Hindi fall back to system faces, which need roomier lines (Devanagari marks clip at 1.25). */
+:lang(hi) body { line-height: 1.6; }
+:lang(zh) body { line-height: 1.55; }
+@media (prefers-reduced-motion: reduce) {
+  *:not(.keep-motion), *:not(.keep-motion)::before, *:not(.keep-motion)::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

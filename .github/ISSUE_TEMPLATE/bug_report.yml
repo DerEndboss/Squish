@@ -1,0 +1,30 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: Where?
+      options: [Convert, Edit, SVG, Install or offline use, Something else]
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: Firefox 150 on Android 16
+    validations:
+      required: true
+  - type: textarea
+    id: file
+    attributes:
+      label: The image
+      description: Format, size in pixels and in kB. Please do not attach private photos; a similar test image is enough.

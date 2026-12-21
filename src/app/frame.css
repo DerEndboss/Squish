@@ -1,0 +1,178 @@
+/* The Workbench app frame (design.md): sidebar, top bar, workspace, inspector, status bar.
+   From 60rem the page never scrolls (a 100dvh grid, panels scroll inside themselves); below it the sidebar becomes a fixed
+   bottom bar, the inspector stacks under the workspace and the page scrolls. Tokens only. */
+.skip-link { position: fixed; z-index: calc(var(--z-tooltip) + 1); left: var(--space-3); top: var(--space-2); display: inline-flex; align-items: center; min-height: 36px; padding: 0 var(--space-4); border-radius: var(--radius-control); background: var(--color-accent); color: var(--color-accent-ink); font-size: var(--fs-body); font-weight: 500; text-decoration: none; translate: 0 -200%; }
+.skip-link:focus-visible { translate: none; outline-color: var(--color-ink); }
+.frame-main:focus { outline: none; }
+
+.frame { display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: var(--bottombar-h); background: var(--color-app); }
+.frame-main { flex: 1 0 auto; display: flex; flex-direction: column; min-width: 0; background: var(--color-canvas); }
+.loading { flex: 1; display: grid; place-items: center; min-height: 40dvh; padding: var(--space-8); color: var(--color-muted); }
+.load-failed { display: grid; justify-items: center; gap: var(--space-4); width: min(28rem, calc(100% - 2 * var(--space-4))); margin: var(--space-8) auto; padding: var(--space-8) var(--space-6); border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-panel); text-align: center; }
+
+/* ---------- sidebar (one nav: a labelled list on desktop, a narrower one on medium screens, the bottom bar on phones) ---------- */
+.sidebar { grid-area: side; display: flex; flex-direction: column; gap: var(--space-4); min-height: 0; padding: var(--space-3) var(--space-2); overflow-y: auto; background: var(--color-panel); border-right: 1px solid var(--color-line); }
+.brand { display: flex; align-items: center; gap: var(--space-2); height: 32px; padding: 0 var(--space-2); color: var(--color-ink); font-size: var(--fs-title); font-weight: 600; letter-spacing: -0.01em; text-decoration: none; border-radius: var(--radius-control); }
+.brand-mark { flex: none; width: 24px; height: 24px; }
+.sidebar-search { display: flex; align-items: center; gap: var(--space-2); width: 100%; height: 32px; padding: 0 var(--space-2); border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); background: var(--color-field); color: var(--color-muted); font-size: var(--fs-label); text-align: left; cursor: pointer; transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.sidebar-search:hover { border-color: var(--color-control-line); color: var(--color-ink); }
+.sidebar-search:active { background: var(--color-press); }
+.sidebar-search svg { flex: none; }
+.search-keys { margin-left: auto; padding: 0 var(--space-1); border: 0; background: transparent; color: var(--color-muted); font-family: var(--font-sans); font-size: var(--fs-caption); }
+.topbar-end .search-btn { display: none; }
+.nav { display: grid; gap: var(--space-4); }
+.nav-group { display: grid; gap: 2px; }
+.nav-group-title { margin: 0 0 var(--space-1); padding: 0 var(--space-2); color: var(--color-muted); font-size: var(--fs-caption); font-weight: 500; }
+.nav-list { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.nav-item { position: relative; display: flex; align-items: center; gap: var(--space-3); width: 100%; height: 36px; padding: 0 var(--space-2); border: 0; border-radius: var(--radius-control); background: transparent; color: var(--color-ink); font-size: var(--fs-body); font-weight: 500; line-height: 1; text-align: left; text-decoration: none; cursor: pointer; transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease); }
+.nav-item:hover { background: var(--color-hover); }
+.nav-item:active { background: var(--color-press); }
+.nav-item[aria-current="page"] { background: var(--color-hover); }
+.nav-item[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; border-radius: 2px; background: var(--color-accent); }
+.nav-item svg { flex: none; color: var(--color-muted); }
+.nav-item[aria-current="page"] svg, .nav-item:hover svg { color: var(--color-ink); }
+.nav-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sidebar-foot { display: grid; gap: 2px; margin-top: auto; padding-top: var(--space-2); border-top: 1px solid var(--color-line); }
+.sidebar-foot .nav-item { height: 32px; font-weight: 400; }
+.nav-item--select { position: relative; }
+/* the real select covers the whole row, so a tap anywhere opens the native picker */
+.nav-item--select select { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; border-radius: inherit; background: transparent; color: inherit; font-size: var(--fs-body); opacity: 0; cursor: pointer; }
+.nav-item--select:has(select:focus-visible) { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.nav-item--select option { color: var(--color-ink); background: var(--color-field); }
+.nav-value { margin-left: auto; color: var(--color-muted); font-size: var(--fs-label); font-weight: 400; }
+.install { display: grid; }
+.install-pop { margin: var(--space-1) var(--space-2) var(--space-2); padding: var(--space-3); border: 1px solid var(--color-line-strong); border-radius: var(--radius-panel); background: var(--color-field); font-size: var(--fs-label); }
+.install-pop-title { font-weight: 600; }
+.install-pop-text { display: flex; align-items: flex-start; gap: var(--space-2); margin-top: var(--space-2); }
+.install-share { flex: none; }
+.install-pop-note { margin-top: var(--space-2); color: var(--color-muted); }
+
+/* ---------- top bar ---------- */
+.topbar { grid-area: top; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-3); min-height: var(--topbar-h); padding: var(--space-1) var(--space-3) var(--space-1) var(--space-4); background: var(--color-panel); border-bottom: 1px solid var(--color-line); }
+.topbar-brand { display: none; align-items: center; color: var(--color-ink); text-decoration: none; }
+/* the 24px mark gets a 44px hit area without taking more room (the padding is paid back by the negative margin) */
+.topbar-brand { padding: 10px; margin: -10px; border-radius: var(--radius-control); }
+.topbar-title { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; flex: 0 1 auto; }
+.topbar-title h1 { flex: none; font-size: var(--fs-body); font-weight: 600; line-height: 1.2; }
+.topbar-file { min-width: 0; max-width: 28ch; overflow: hidden; color: var(--color-muted); font-size: var(--fs-label); text-overflow: ellipsis; white-space: nowrap; }
+/* the 4px padding keeps the 2px focus ring (2px offset) of the buttons inside the scrolling strip */
+.topbar-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-1); min-width: 0; padding: var(--space-1); margin: calc(-1 * var(--space-1)); overflow-x: auto; scrollbar-width: none; }
+.topbar-actions::-webkit-scrollbar { display: none; }
+.topbar-actions > * { flex: none; }
+.topbar-actions:empty, .topbar-primary:empty { display: none; }
+.topbar-spacer { flex: 1 1 0; }
+.topbar-primary { display: flex; align-items: center; gap: var(--space-2); }
+.topbar-end { display: flex; align-items: center; gap: var(--space-1); }
+.menu { position: relative; display: none; }
+.menu-pop { position: absolute; z-index: var(--z-modal); top: calc(100% + var(--space-1)); right: 0; display: grid; gap: 2px; width: 14rem; padding: var(--space-2); border: 1px solid var(--color-line); border-radius: var(--radius-panel); background: var(--color-panel); box-shadow: var(--shadow-pop); }
+.menu-pop .nav-item { height: 40px; font-weight: 400; }
+.menu-pop .nav-value { margin-left: auto; }
+
+/* ---------- inspector, status bar ---------- */
+.inspector { grid-area: insp; min-width: 0; background: var(--color-panel); border-top: 1px solid var(--color-line); }
+.frame[data-inspector="none"] .inspector { display: none; }
+.statusbar { grid-area: status; display: none; align-items: center; gap: var(--space-4); padding: 0 var(--space-3); background: var(--color-panel); border-top: 1px solid var(--color-line); color: var(--color-muted); font-size: var(--fs-caption); }
+.status-privacy { display: inline-flex; align-items: center; gap: var(--space-1); white-space: nowrap; }
+.status-centre { flex: 1; display: flex; align-items: center; justify-content: center; gap: var(--space-4); min-width: 0; font-variant-numeric: tabular-nums; }
+.status-end { display: inline-flex; align-items: center; gap: var(--space-3); white-space: nowrap; }
+.status-link { color: inherit; text-decoration: none; background: transparent; border: 0; padding: 0; cursor: pointer; }
+.status-link:hover { color: var(--color-ink); text-decoration: underline; }
+
+/* ---------- workspace: the scrolling canvas area a tool fills ---------- */
+.workspace { position: relative; flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--color-canvas); }
+.workspace[data-padded] { padding: var(--space-4); }
+/* tools written for a scrolling page still render inside the workspace until they are rebuilt */
+.frame-main .tool-page { width: 100%; max-width: none; margin: 0; padding: var(--space-4); }
+
+/* ---------- 60rem and wider: the 100dvh grid ---------- */
+@media (min-width: 60rem) {
+  .frame { display: grid; height: 100dvh; min-height: 0; overflow: hidden; padding-bottom: 0; grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--inspector-col, 0px); grid-template-rows: var(--topbar-h) minmax(0, 1fr) var(--statusbar-h); grid-template-areas: "side top top" "side work insp" "side status status"; }
+  .frame[data-inspector="shown"] { --inspector-col: var(--inspector-w); }
+  /* hidden is a desktop choice: below 60rem the toggle is gone, so the stacked inspector always shows */
+  .frame[data-inspector="hidden"] .inspector { display: none; }
+  .frame-main { grid-area: work; overflow: auto; }
+  .workspace { overflow: auto; }
+  .workspace[data-scroll="none"] { overflow: hidden; }
+  .inspector { overflow-y: auto; border-top: 0; border-left: 1px solid var(--color-line); }
+  .statusbar { display: flex; }
+  /* design.md fixes the bar at 48px: nothing wraps, the title gives way first and the actions scroll */
+  .topbar { flex-wrap: nowrap; height: var(--topbar-h); min-height: 0; padding-block: 0; }
+  .topbar-title { flex: 0 1 auto; }
+  .topbar-actions { flex: 0 1 auto; }
+  .topbar-primary, .topbar-end { flex: none; }
+}
+/* 60rem to 75rem: the sidebar keeps its labels (an icon-only rail hides what the tools are called) but narrows */
+@media (min-width: 60rem) and (max-width: 75rem) {
+  .frame { --sidebar-w: 184px; }
+  .search-keys { display: none; }
+  .install-pop { position: fixed; z-index: var(--z-modal); left: calc(var(--sidebar-w) + var(--space-2)); bottom: calc(var(--statusbar-h) + var(--space-2)); width: 16rem; margin: 0; box-shadow: var(--shadow-pop); }
+}
+/* ---------- below 60rem: bottom bar, stacked inspector, the page scrolls ---------- */
+@media (max-width: 59.99rem) {
+  .sidebar { position: fixed; z-index: var(--z-nav); left: 0; right: 0; bottom: 0; flex-direction: row; gap: 0; height: var(--bottombar-h); padding: 0 0 env(safe-area-inset-bottom, 0px); overflow: visible; border-right: 0; border-top: 1px solid var(--color-line); }
+  .brand, .sidebar-foot, .nav-group-title, .sidebar-search { display: none; }
+  .nav, .nav-group, .nav-list, .nav-list > li { display: contents; }
+  /* labels size the items (flex-basis auto), never wrap or hyphenate, and end in an ellipsis only as a last resort */
+  .sidebar .nav-item { flex: 1 1 auto; min-width: 0; flex-direction: column; justify-content: center; gap: 2px; width: auto; height: 56px; padding: 0 1px; border-radius: 0; font-size: 11px; line-height: 1.1; text-align: center; }
+  .sidebar .nav-label { max-width: 100%; white-space: nowrap; overflow: hidden; overflow-wrap: normal; hyphens: none; text-overflow: ellipsis; text-align: center; letter-spacing: -0.01em; }
+  /* Devanagari has a small x-height: 12px reads like 11px Latin */
+  html[lang="hi"] .sidebar .nav-item { font-size: 12px; }
+  .sidebar .nav-item:not([aria-current="page"]) { color: var(--color-muted); }
+  .sidebar .nav-item[aria-current="page"] { background: transparent; }
+  .sidebar .nav-item[aria-current="page"]::before { left: 20%; right: 20%; top: 0; bottom: auto; width: auto; height: 2px; }
+  /* one row for brand, title, the primary action and the menu; the tool's own actions get a second row */
+  .topbar { position: sticky; top: 0; z-index: var(--z-sticky); padding-inline: var(--space-3); }
+  .topbar-brand { display: inline-flex; order: 1; }
+  .topbar-title { order: 2; flex: 1 1 0; container-type: inline-size; }
+  .topbar-spacer { display: none; }
+  .topbar-primary { order: 4; }
+  .topbar-end { order: 5; }
+  .topbar-actions { order: 6; flex: 1 0 100%; }
+  .topbar-title h1 { flex: none; min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .topbar-file { flex: 0 1 auto; max-width: none; }
+  .topbar-file[data-empty] { display: none; }
+  /* a file name squeezed to one letter by a wide primary action says nothing: it goes, the tool name stays */
+  @container (max-width: 7.5rem) { .topbar-file { display: none; } }
+  .menu { display: block; }
+  .topbar-end .insp-toggle { display: none; }
+  .topbar-end .search-btn { display: inline-flex; }
+  .workspace[data-scroll="none"] { min-height: 60dvh; }
+}
+/* on a phone the primary action is its icon (the label stays for screen readers): a long label ("SVG herunterladen") would cover the tool name */
+@media (max-width: 30rem) {
+  .topbar-primary .btn { position: relative; min-width: 44px; padding-inline: var(--space-2); }
+  .topbar-primary .btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (pointer: coarse) {
+  .nav-item, .sidebar-foot .nav-item { height: 44px; }
+  .menu-pop .nav-item { height: 48px; }
+}
+@media (max-width: 59.99rem) and (pointer: coarse) {
+  .sidebar .nav-item { height: 56px; }
+}
+
+/* ---------- forced colours: the current entry is Highlight with a real edge, not colour alone (this block comes last so it wins the cascade) ---------- */
+@media (forced-colors: active) {
+  .sidebar .nav-item[aria-current="page"], .menu-pop .nav-item[aria-current="page"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-left: 4px solid HighlightText; }
+  .sidebar .nav-item[aria-current="page"] svg { color: HighlightText; }
+  .sidebar .nav-item[aria-current="page"]::before { display: none; }
+  .nav-item:hover { outline: 1px solid Highlight; }
+}
+@media (forced-colors: active) and (max-width: 59.99rem) {
+  .sidebar .nav-item[aria-current="page"] { border-left: 0; border-top: 4px solid HighlightText; }
+}
+
+/* ---------- installed app with window controls overlay: the title bar merges with the top bar ----------
+   The window controls float over the right edge (left on a Mac), so the bar keeps clear of them with the env() titlebar
+   area. The bar's empty space drags the window; everything you can click stays no-drag. */
+@media (display-mode: window-controls-overlay) {
+  .topbar { padding-right: max(var(--space-3), calc(100vw - env(titlebar-area-x, 0px) - env(titlebar-area-width, 100vw))); -webkit-app-region: drag; app-region: drag; }
+  .topbar a, .topbar button, .topbar input, .topbar select, .topbar label, .topbar [role="button"], .topbar-actions, .menu-pop { -webkit-app-region: no-drag; app-region: no-drag; }
+}
+/* a Mac puts its traffic lights on the left, over the sidebar's first row (only the 216px sidebar has room to move the brand) */
+@media (display-mode: window-controls-overlay) and (min-width: 75.01rem) {
+  .sidebar .brand { margin-left: env(titlebar-area-x, 0px); }
+}
+@media (display-mode: window-controls-overlay) and (max-width: 59.99rem) {
+  .topbar { padding-left: max(var(--space-3), env(titlebar-area-x, 0px)); }
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Squish: convert, compress and edit images in your browser</title>
+    <meta name="description" content="Convert JPEG, PNG, WebP, AVIF and HEIC, shrink files to a target size, edit and trace to SVG. Free, private, nothing is uploaded." />
+    <meta name="theme-color" content="#f5f2ed" />
+    <meta name="theme-color" content="#1a1815" media="(prefers-color-scheme: dark)" />
+    <meta name="application-name" content="Squish" />
+    <meta name="apple-mobile-web-app-title" content="Squish" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="canonical" href="https://squish.pixel-cursor.com/" />
+    <meta property="og:site_name" content="Squish" />
+    <meta property="og:title" content="Squish: convert, compress and edit images in your browser" />
+    <meta property="og:description" content="Convert, shrink and edit images. Nothing leaves your browser." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://squish.pixel-cursor.com/" />
+    <meta property="og:image" content="https://squish.pixel-cursor.com/og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Squish: an image workbench with a sidebar, a canvas and an inspector. Convert, shrink, edit and trace images. Nothing leaves your browser." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Squish: convert, compress and edit images in your browser" />
+    <meta name="twitter:description" content="Convert, shrink and edit images. Nothing leaves your browser." />
+    <meta name="twitter:image" content="https://squish.pixel-cursor.com/og.png" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="./favicon.ico" sizes="48x48" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Squish",
+        "url": "https://squish.pixel-cursor.com/",
+        "description": "Convert, shrink, edit and trace images in your browser. Free, open source and private: images are processed on your device and never uploaded.",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Any (modern web browser)",
+        "browserRequirements": "Requires JavaScript and WebAssembly",
+        "isAccessibleForFree": true,
+        "inLanguage": ["en", "de", "es", "zh", "hi"],
+        "image": "https://squish.pixel-cursor.com/og.png",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+      }
+    </script>
+    <script>
+      // Apply the stored theme before first paint, so dark mode never flashes light.
+      try {
+        var m = localStorage.getItem("squish:theme");
+        var dark = m === "dark" || ((m !== "light") && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Squish needs JavaScript. It converts, shrinks and edits your images right in your browser, so they never leave your device.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
